@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Driver Fatigue Detection</title>
+    <link rel="stylesheet"href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="header">
+
+    <h1>🚗 Driver Fatigue Detection System</h1>
+
+    <div class="status">
+        AI Monitoring Active
+    </div>
+
+</div>
+
+<div class="main-container">
+
+    <div class="camera-card">
+
+        <h2>📷 Live Camera</h2>
+
+        <img
+        src="{{ url_for('video_feed') }}"
+        class="camera-feed">
+
+    </div>
+
+    <div class="info-card">
+
+        <h2>📊 System Status</h2>
+
+        <div class="info-item">
+            Eye Detection Active
+        </div>
+
+        <div class="info-item">
+            Alert System Ready
+        </div>
+
+        <div class="info-item">
+            Capture Enabled
+        </div>
+
+        <div class="info-item">
+            History Logging Enabled
+        </div>
+
+        <h2 style="margin-top:30px;">🎛 Điều khiển hệ thống</h2>
+
+        <div class="control-buttons">
+
+            <button
+            class="control-btn start-btn"
+            onclick="startDetection()">
+
+                ▶ START
+
+            </button>
+
+            <button
+            class="control-btn stop-btn"
+            onclick="stopDetection()">
+
+                ⏹ STOP
+
+            </button>
+
+            <button
+            class="control-btn capture-btn"
+            onclick="captureImage()">
+
+                📸 CAPTURE
+
+            </button>
+
+            <button
+            class="control-btn clear-btn"
+            onclick="clearHistory()">
+
+                🗑 CLEAR HISTORY
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="stats-container">
+
+        <div class="stat-card">
+            <h3>⚠ Total Alerts</h3>
+            <p>{{ history|length }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>📸 Captured Images</h3>
+            <p>{{ captures|length }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>👁 Eye Detection</h3>
+            <p>ACTIVE</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>🤖 AI Status</h3>
+            <p>{{ status }}</p>
+        </div>
+
+    </div>
+</div>
+
+<div class="history-box">
+
+    <h3>Alert History</h3>
+
+    {% for item in history %}
+        <p>{{ item }}</p>
+    {% endfor %}
+
+</div>
+
+<h2>Recent Captures</h2>
+
+<div>
+
+{% for image in captures %}
+
+<img
+    src="{{ url_for('static', filename='captures/' + image) }}"
+    width="200"
+    style="
+    margin:10px;
+    border-radius:10px;
+    border:2px solid #ccc;
+    ">
+
+{% endfor %}
+
+</div>
+
+
+<script
+src="{{ url_for('static', filename='js/script.js') }}">
+</script>
+
+</body>
+</html>
